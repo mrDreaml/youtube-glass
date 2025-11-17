@@ -1,0 +1,16 @@
+:host {
+    position: absolute;
+    top: var(--draggable-glass-top-initial, 0);
+    left: var(--draggable-glass-left-initial, 0);
+    z-index: 1000;
+
+}
+
+.glass {
+    width: 210px;
+    height: 150px;
+    border-radius: 75px;
+    backdrop-filter: url(#magnifying-glass-filter);
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 4px 9px, rgba(0, 0, 0, 0.2) 0px 2px 24px inset, rgba(255, 255, 255, 0.2) 0px -2px 24px inset;
+    transform: translate3d(var(--draggable-glass-left, 0), var(--draggable-glass-top, 0), 0);
+}

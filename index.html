@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme</title>
+    <link rel="shortcut icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon_32x32.png" sizes="32x32">
+    <link rel="icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon_48x48.png" sizes="48x48">
+    <link rel="icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon_96x96.png" sizes="96x96">
+    <link rel="icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon_144x144.png" sizes="144x144">
+
+    <meta name="description" content="Glass UI">
+    <link rel="preload" href="/src/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" as="style"
+        onload="this.onload=null;this.rel='stylesheet'" crossorigin="anonymous">
+
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
+    <link>
+
+    <style>
+        *:not(:defined) {
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="glass-theme">
+
+    <header class="header">
+        <a href="/" class="header__title">
+            <h1>Glass UI</h1>
+        </a>
+    </header>
+
+    <main class="main" data-id="storybook-main">
+        <h3 class="main__item-caption">Glass Button</h3>
+        <div class="main__storybook-item">
+            <glass-button class="glass-button__animated-icon">
+                <template shadowRootMode="open">
+                    <link rel="stylesheet" href="/src/features/theme/glass/components/glass-button/index.css">
+
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path
+                            d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z" />
+                    </svg>
+                    <span class="text">Copy</span>
+                </template>
+
+            </glass-button>
+        </div>
+
+        <!-- <h3 class="main__item-caption">Glass Toggler</h3>
+        <div class="main__storybook-item">
+            <glass-toggler>
+                <template shadowRootMode="open">
+                    <link rel="stylesheet" href="/features/theme/glass/components/glass-toggler/index.css">
+
+                    <div class="toggle" data-id="toggle"></div>
+                </template>
+            </glass-toggler>
+        </div>
+
+        <h3 class="main__item-caption">Glass Tabs</h3>
+        <div class="main__storybook-item">
+            <glass-tabs active-tab="code">
+                <template shadowRootMode="open">
+                    <link rel="stylesheet" href="/features/theme/glass/components/glass-tabs/index.css">
+
+                    <div class="tabs-navigation" data-id="tabs-navigation">
+                        <div class="active-indicator" data-id="active-indicator"></div>
+                        <slot name="tab-header"></slot>
+                    </div>
+                    <slot name="tab-content"></slot>
+                </template>
+
+                <div slot="tab-header" data-tab-name="code" class="tabs__header-item">
+                    <svg class="tabs__header-item-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path
+                            d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z" />
+                    </svg>
+                    <span>Code</span>
+                </div>
+                <div slot="tab-header" data-tab-name="tab-2" class="tabs__header-item">
+                    <svg class="tabs__header-item-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path
+                            d="M420-360q-17 0-28.5-11.5T380-400v-40h60v20h80v-40H420q-17 0-28.5-11.5T380-500v-60q0-17 11.5-28.5T420-600h120q17 0 28.5 11.5T580-560v40h-60v-20h-80v40h100q17 0 28.5 11.5T580-460v60q0 17-11.5 28.5T540-360H420Zm260 0q-17 0-28.5-11.5T640-400v-40h60v20h80v-40H680q-17 0-28.5-11.5T640-500v-60q0-17 11.5-28.5T680-600h120q17 0 28.5 11.5T840-560v40h-60v-20h-80v40h100q17 0 28.5 11.5T840-460v60q0 17-11.5 28.5T800-360H680Zm-520 0q-17 0-28.5-11.5T120-400v-160q0-17 11.5-28.5T160-600h120q17 0 28.5 11.5T320-560v40h-60v-20h-80v120h80v-20h60v40q0 17-11.5 28.5T280-360H160Z" />
+                    </svg>
+                    <span>Styles</span>
+                </div>
+                <div slot="tab-header" data-tab-name="tab-3" class="tabs__header-item">
+                    <svg class="tabs__header-item-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path
+                            d="M460-420h200v-80H460v80Zm-60 60v-200h320v200H400ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h640v-400H160v400Z" />
+                    </svg>
+                    <span>Site</span>
+                </div>
+
+                <div slot="tab-content" name="code" class="tabs__content-item">Tab 1 content</div>
+                <div slot="tab-content" name="tab-2" class="tabs__content-item">Tab 2 content</div>
+                <div slot="tab-content" name="tab-3" class="tabs__content-item">Tab 3 content</div>
+            </glass-tabs>
+        </div>
+
+        <div class="main__storybook-item">
+            <glass-slider delta-x="200">
+                <template shadowRootMode="open">
+                    <link rel="stylesheet" href="/features/theme/glass/components/glass-slider/index.css">
+
+                    <div class="navigation-control navigation-control__left" tabindex="0" data-control="prev">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" height="1em" width="1em">
+                            <path d="M642-48 209-480l433-432 103 103-329 329 329 329L642-48Z" />
+                        </svg>
+                    </div>
+                    <div class="navigation-control navigation-control__right" tabindex="0" data-control="next">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em">
+                            <path d="M321-48 218-151l329-329-329-329 103-103 432 432L321-48Z" />
+                        </svg>
+                    </div>
+                    <slot class="slides" data-id="slides"></slot>
+                </template>
+
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+                <div class="glass-slider__item" data-id="slider-item"></div>
+            </glass-slider>
+        </div>
+
+
+        <h2 class="main__title">Form</h2>
+
+        <div class="main__storybook-item">
+            <glass-email-input name="email" required email-pattern required-message="Email is required"
+                invalid-message="Email is invalid" max-length="20">
+                <template shadowRootMode="open">
+                    <link rel="stylesheet" href="/features/theme/glass/components/glass-email-input/index.css">
+                    <label for="_email" class="label">Email</label>
+                    <div class="input-container" data-id="input-container">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                            <path
+                                d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480v58q0 59-40.5 100.5T740-280q-35 0-66-15t-52-43q-29 29-65.5 43.5T480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480v58q0 26 17 44t43 18q26 0 43-18t17-44v-58q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93h200v80H480Zm0-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z" />
+                        </svg>
+                        <input name="_email" placeholder="Enter your Email" class="input" data-id="input" />
+                    </div>
+                    <div class="error-message" data-id="error-message">
+                        <slot name="error-value-missing" hidden></slot>
+                    </div>
+                </template>
+            </glass-email-input>
+        </div>
+
+        <div class="main__storybook-item">
+            <glass-password-input name="password" required password-pattern required-message="Password is required"
+                invalid-message="Password is invalid" max-length="20">
+                <template shadowRootMode="open">
+                    <link rel="stylesheet" href="/features/theme/glass/components/glass-password-input/index.css">
+                    <label for="password" class="label">Pasword</label>
+                    <div class="input-container" data-id="input-container">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                            <path
+                                d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z" />
+                        </svg>
+                        <input id="password" placeholder="Enter your Password" class="input" type="text"
+                            data-id="input" />
+                    </div>
+                    <div class="error-message" data-id="error-message">
+                        <slot name="error-value-missing" hidden></slot>
+                    </div>
+                </template>
+            </glass-password-input>
+        </div>
+
+        <div class="main__storybook-item">
+            <glass-phone-input name="phone" required required-message="Phone is required" pattern="+375 (__) ___-__-__"
+                replace-token="_">
+                <template shadowRootMode="open">
+                    <link rel="stylesheet" href="/features/theme/glass/components/glass-phone-input/index.css">
+                    <label for="phone" class="label">Phone</label>
+                    <div class="input-container" data-id="input-container">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                            <path
+                                d="M162-120q-18 0-30-12t-12-30v-162q0-13 9-23.5t23-14.5l138-28q14-2 28.5 2.5T342-374l94 94q38-22 72-48.5t65-57.5q33-32 60.5-66.5T681-524l-97-98q-8-8-11-19t-1-27l26-140q2-13 13-22.5t25-9.5h162q18 0 30 12t12 30q0 125-54.5 247T631-329Q531-229 409-174.5T162-120Zm556-480q17-39 26-79t14-81h-88l-18 94 66 66ZM360-244l-66-66-94 20v88q41-3 81-14t79-28Zm358-356ZM360-244Z" />
+                        </svg>
+                        <input id="phone" class="input" data-id="input" type="tel" />
+                    </div>
+                    <div class="error-message" data-id="error-message">
+                        <slot name="error-value-missing" hidden></slot>
+                    </div>
+                </template>
+            </glass-phone-input>
+        </div>
+
+        <div class="main__storybook-item">
+            <glass-email-signin-form>
+                <template shadowRootMode="open">
+                    <link rel="stylesheet" href="/features/theme/glass/components/glass-email-signin-form/index.css">
+
+                    <form novalidate>
+                        <glass-email-input name="email" required email-pattern required-message="Email is required"
+                            invalid-message="Email is invalid" max-length="40">
+                            <template shadowRootMode="open">
+                                <link rel="stylesheet"
+                                    href="/features/theme/glass/components/glass-email-input/index.css">
+                                <label for="email" class="label">Email</label>
+                                <div class="input-container" data-id="input-container">
+                                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                                        <path
+                                            d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480v58q0 59-40.5 100.5T740-280q-35 0-66-15t-52-43q-29 29-65.5 43.5T480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480v58q0 26 17 44t43 18q26 0 43-18t17-44v-58q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93h200v80H480Zm0-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z" />
+                                    </svg>
+                                    <input id="email" placeholder="Enter your Email" class="input" type="text"
+                                        inputmode="email" autocomplete="email" data-id="input" />
+                                </div>
+                                <div class="error-message" data-id="error-message">
+                                    <slot name="error-value-missing" hidden></slot>
+                                </div>
+                            </template>
+                        </glass-email-input>
+
+                        <glass-password-input name="password" required password-pattern
+                            required-message="Password is required" invalid-message="Password is invalid"
+                            max-length="20">
+                            <template shadowRootMode="open">
+                                <link rel="stylesheet"
+                                    href="/features/theme/glass/components/glass-password-input/index.css">
+                                <label for="password" class="label">Pasword</label>
+                                <div class="input-container" data-id="input-container">
+                                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                                        <path
+                                            d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z" />
+                                    </svg>
+                                    <input id="password" class="input" data-id="input"
+                                        placeholder="Enter your Password" />
+                                </div>
+                                <div class="error-message" data-id="error-message">
+                                    <slot name="error-value-missing" hidden></slot>
+                                </div>
+                            </template>
+                        </glass-password-input>
+
+                        <glass-button type="submit" class="glass-button__animated-icon glass-button__dark login-button">
+                            <template shadowRootMode="open">
+                                <link rel="stylesheet" href="/features/theme/glass/components/glass-button/index.css">
+
+                                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                                    <path
+                                        d="M475.48-100.78v-106h277.74v-546.44H475.48v-106h277.74q44.3 0 75.15 30.85 30.85 30.85 30.85 75.15v546.44q0 44.3-30.85 75.15-30.85 30.85-75.15 30.85H475.48Zm-97.52-152.09-73.66-75.52L402.91-427H100.78v-106h302.13l-98.61-98.61 73.66-75.52L604.52-480 377.96-252.87Z" />
+                                </svg>
+                                <span class="text">Login</span>
+                            </template>
+                        </glass-button>
+                    </form>
+                </template>
+            </glass-email-signin-form>
+        </div> -->
+
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

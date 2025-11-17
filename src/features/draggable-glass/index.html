@@ -1,0 +1,34 @@
+<draggable-glass style="--draggable-glass-top-initial: 10px; --draggable-glass-left-initial: 10px;">
+        <template shadowRootMode="open">
+             <link rel="stylesheet" href="/src/features/draggable-glass/index.css">
+            <svg color-interpolation-filters="sRGB" style="display:none">
+                <defs>
+                    <filter id="magnifying-glass-filter">
+                        <feImage href="/src/features/theme/glass/assets/magnifying-map.png" x="0" y="0" width="210"
+                            height="150" result="magnifying_displacement_map"></feImage>
+                        <feDisplacementMap in="SourceGraphic" in2="magnifying_displacement_map" scale="24"
+                            xChannelSelector="R" yChannelSelector="G" result="magnified_source"></feDisplacementMap>
+                        <feGaussianBlur in="magnified_source" stdDeviation="0" result="blurred_source">
+                        </feGaussianBlur>
+                        <feImage href="/src/features/draggable-glass/assets/displacement-map.png" x="0" y="0" width="210"
+                            height="150" result="displacement_map"></feImage>
+                        <feDisplacementMap in="blurred_source" in2="displacement_map" scale="98.24713343067756"
+                            xChannelSelector="R" yChannelSelector="G" result="displaced"></feDisplacementMap>
+                        <feColorMatrix in="displaced" type="saturate" result="displaced_saturated" values="9">
+                        </feColorMatrix>
+                        <feImage href="/src/features/draggable-glass/assets/specular-map.png" x="0" y="0" width="210"
+                            height="150" result="specular_layer"></feImage>
+                        <feComposite in="displaced_saturated" in2="specular_layer" operator="in"
+                            result="specular_saturated"></feComposite>
+                        <feComponentTransfer in="specular_layer" result="specular_faded">
+                            <feFuncA type="linear" slope="0.5"></feFuncA>
+                        </feComponentTransfer>
+                        <feBlend in="specular_saturated" in2="displaced" mode="normal" result="withSaturation">
+                        </feBlend>
+                        <feBlend in="specular_faded" in2="withSaturation" mode="normal"></feBlend>
+                    </filter>
+                </defs>
+            </svg>
+            <div class="glass"></div>
+        </template>
+    </draggable-glass>

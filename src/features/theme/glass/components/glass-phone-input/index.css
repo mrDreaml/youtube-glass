@@ -1,0 +1,10 @@
+@import "../../shared-components/glass-field/glass-field.css";
+
+.input {
+    user-select: none;
+    -webkit-user-select: none;
+    /* For WebKit browsers like Chrome, Safari */
+    -moz-user-select: none;
+    /* For Firefox */
+    -ms-user-select: none;
+}

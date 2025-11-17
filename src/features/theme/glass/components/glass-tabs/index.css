@@ -1,0 +1,62 @@
+:host {
+    display: flex;
+    flex-direction: column;
+}
+
+.tabs-navigation {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tabs-navigation-gap, 1em);
+    border-radius: 0.8em;
+    padding: 0 .5em;
+    margin: .5em 0;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: var(--glass-border);
+}
+
+::slotted([slot="tab-header"]) {
+    z-index: 100;
+}
+
+.active-indicator {
+    position: absolute;
+    border-radius: 0.8em;
+    background: var(--active-glass-bg);
+    box-shadow: var(--glass-shadow);
+    left: 0;
+    top: 0;
+    height: 100%;
+    transform-origin: center;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+
+    --indicator-width-from: 50px;
+
+}
+
+@keyframes move-indicator {
+    0% {
+        transform: translateX(var(--indicator-left-from)) scale(var(--tab-indicator-scale, 1.25));
+        width: var(--indicator-width-from, 1em);
+        border-radius: .8em;
+    }
+
+    50% {
+        width: calc(var(--indicator-width-from, 1em) * var(--indicator-width-resize, 1.3));
+        border-radius: 1.5em;
+    }
+
+    100% {
+        transform: translateX(var(--indicator-left-to)) scale(var(--tab-indicator-scale, 1.25));
+        width: var(--indicator-width-to, 1em);
+        border-radius: .8em;
+    }
+}
