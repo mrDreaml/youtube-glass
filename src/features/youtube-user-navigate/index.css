@@ -1,0 +1,13 @@
+:host {}
+
+.user img {
+    opacity: .5;
+    font-size: 2em;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+
+    &:hover {
+        opacity: 1;
+    }
+}

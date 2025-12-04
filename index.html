@@ -4,22 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Theme</title>
+    <meta name="description" content="Glass UI">
+    <title>YouTube - Glass</title>
+
     <link rel="shortcut icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon.ico" type="image/x-icon">
     <link rel="icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon_32x32.png" sizes="32x32">
     <link rel="icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon_48x48.png" sizes="48x48">
     <link rel="icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon_96x96.png" sizes="96x96">
     <link rel="icon" href="https://www.youtube.com/s/desktop/b8106bc5/img/favicon_144x144.png" sizes="144x144">
 
-    <meta name="description" content="Glass UI">
-    <link rel="preload" href="/src/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload"
         href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" as="style"
         onload="this.onload=null;this.rel='stylesheet'" crossorigin="anonymous">
 
+    <link rel="preload" href="/src/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
     <link>
 
     <style>
@@ -29,242 +32,423 @@
     </style>
 </head>
 
-<body class="glass-theme">
+<body>
+    <main class="layer layer-main">
+        <youtube-video id="video" pause>
+            <template shadowrootmode="open">
+                <link rel="stylesheet" href="/src/features/youtube-video/index.css">
+                <div data-id="event-hanlder" class="event-handler"></div>
+                <div class="video-wrapper">
+                    <div data-id="video"></div>
+                </div>
+            </template>
+        </youtube-video>
+    </main>
 
-    <header class="header">
-        <a href="/" class="header__title">
-            <h1>Glass UI</h1>
-        </a>
+    <header class="layer layer-header" id="header-controls">
+        <youtube-menu>
+            <template shadowrootmode="open">
+                <link rel="stylesheet" href="/src/features/youtube-menu/index.css">
+
+                <div class="menu-button-wrapper">
+                    <button class="menu-button" name="menu-button">
+                        <svg class="menu-button__icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                            viewBox="0 -960 960 960" width="1em">
+                            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+                        </svg>
+                    </button>
+                    <div class="menu-content" data-id="menu-content">
+                        <div class="menu-content__section">
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="m11.485 2.143-8 4.8-2 1.2a1 1 0 001.03 1.714L3 9.567V20a2 2 0 002 2h6v-7h2v7h6a2 2 0 002-2V9.567l.485.29a1 1 0 001.03-1.714l-2-1.2-8-4.8a1 1 0 00-1.03 0ZM5 8.366l7-4.2 7 4.2V20h-4v-5.5a1.5 1.5 0 00-1.5-1.5h-3A1.5 1.5 0 009 14.5V20H5V8.366Z">
+                                    </path>
+                                </svg>
+                                <span>Главная</span>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="m13.467 1.19-8 4.7a5 5 0 00-.255 8.46 5 5 0 005.32 8.462l8-4.7a5 5 0 00.258-8.462 5 5 0 001.641-6.464l-.12-.217a5 5 0 00-6.844-1.78m5.12 2.79a2.999 2.999 0 01-1.067 4.107l-1.327.78a1 1 0 00.096 1.775l.943.423a3 3 0 01.288 5.323l-8 4.7a3 3 0 01-3.039-5.173l1.327-.78a1 1 0 00-.097-1.775l-.942-.423a3 3 0 01-.288-5.323l8-4.7a3 3 0 014.106 1.066ZM15 12l-5-3v6l5-3Z">
+                                    </path>
+                                </svg>
+                                <span>Shorts</span>
+                            </div>
+                        </div>
+                        <div class="menu-content__section">
+                            <div class="menu-content__item menu-content__item-submenu">
+                                <span>Subscribes</span>
+                                <svg class="menu-content__item-submenu-img" xmlns="http://www.w3.org/2000/svg"
+                                    height="1em" viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M8.793 5.293a1 1 0 000 1.414L14.086 12l-5.293 5.293a1 1 0 101.414 1.414L16.914 12l-6.707-6.707a1 1 0 00-1.414 0Z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="menu-content__item menu-content__item-channel">
+                                <img class="menu-content__item-channel-img" draggable="false"
+                                    class="style-scope yt-img-shadow" alt="" height="1em" width="1em"
+                                    src="https://yt3.ggpht.com/ytc/AIdro_nnuglOiswAfWQRqqHOouk4gsAzcQathAq26Rd2TERfiFo=s88-c-k-c0x00ffffff-no-rj">
+                                <span>Itpedia</span>
+                            </div>
+                            <div class="menu-content__item menu-content__item-channel">
+                                <img class="menu-content__item-channel-img" draggable="false"
+                                    class="style-scope yt-img-shadow" alt="" height="1em" width="1em"
+                                    src="https://yt3.ggpht.com/VulKE9ryH5vt_LBQ_eLKZ9Z99AEEKNXqAYtYkM3b94-NTjr-OrLrvWzvdvp_FlEx7rK1Cpge=s88-c-k-c0x00ffffff-no-rj">
+                                <span>Chrome For Developers</span>
+                            </div>
+                            <div class="menu-content__item menu-content__item-channel">
+                                <img class="menu-content__item-channel-img" draggable="false"
+                                    class="style-scope yt-img-shadow" alt="" height="1em" width="1em"
+                                    src="https://yt3.ggpht.com/iqwCYbFrCkFWVITm4eACKy4ePiW-3LaR8Qqj8K8kEoJDCHZeAw5inmbEYc2i_3zamBbU8J_l-A=s88-c-k-c0x00ffffff-no-rj">
+                                <span>Google</span>
+                            </div>
+                        </div>
+                        <div class="menu-content__section">
+                            <div class="menu-content__item menu-content__item-submenu">
+                                <span>You</span>
+                                <svg class="menu-content__item-submenu-img" xmlns="http://www.w3.org/2000/svg"
+                                    height="1em" viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M8.793 5.293a1 1 0 000 1.414L14.086 12l-5.293 5.293a1 1 0 101.414 1.414L16.914 12l-6.707-6.707a1 1 0 00-1.414 0Z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M8.76 1.487a11 11 0 11-7.54 12.706 1 1 0 011.96-.4 9 9 0 0014.254 5.38A9 9 0 0016.79 4.38 9 9 0 004.518 7H7a1 1 0 010 2H1V3a1 1 0 012 0v2.678a11 11 0 015.76-4.192ZM12 6a1 1 0 00-1 1v5.58l.504.288 3.5 2a1 1 0 10.992-1.736L13 11.42V7a1 1 0 00-1-1Z">
+                                    </path>
+                                </svg>
+                                <span>History</span>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M16 15.395a.5.5 0 01.762-.426L22.5 18.5l-5.738 3.531a.5.5 0 01-.762-.425v-6.212ZM14 19H4a1 1 0 110-2h10v2Zm6-8a1 1 0 110 2H4a1 1 0 110-2h16Zm0-6a1 1 0 110 2H4a1 1 0 010-2h16Z">
+                                    </path>
+                                </svg>
+                                <span>Playlists</span>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm0 2a9 9 0 110 18.001A9 9 0 0112 3Zm0 3a1 1 0 00-1 1v5.565l.485.292 3.33 2a1 1 0 001.03-1.714L13 11.435V7a1 1 0 00-1-1Z">
+                                    </path>
+                                </svg>
+                                <span>Watch Later</span>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M9.221 1.795a1 1 0 011.109-.656l1.04.173a4 4 0 013.252 4.784L14 9h4.061a3.664 3.664 0 013.576 2.868A3.68 3.68 0 0121 14.85l.02.087A3.815 3.815 0 0120 18.5v.043l-.01.227a2.82 2.82 0 01-.135.663l-.106.282A3.754 3.754 0 0116.295 22h-3.606l-.392-.007a12.002 12.002 0 01-5.223-1.388l-.343-.189-.27-.154a2.005 2.005 0 00-.863-.26l-.13-.004H3.5a1.5 1.5 0 01-1.5-1.5V12.5A1.5 1.5 0 013.5 11h1.79l.157-.013a1 1 0 00.724-.512l.063-.145 2.987-8.535Zm-1.1 9.196A3 3 0 015.29 13H4v4.998h1.468a4 4 0 011.986.528l.27.155.285.157A10 10 0 0012.69 20h3.606c.754 0 1.424-.483 1.663-1.2l.03-.126a.819.819 0 00.012-.131v-.872l.587-.586c.388-.388.577-.927.523-1.465l-.038-.23-.02-.087-.21-.9.55-.744A1.663 1.663 0 0018.061 11H14a2.002 2.002 0 01-1.956-2.418l.623-2.904a2 2 0 00-1.626-2.392l-.21-.035-2.71 7.741Z">
+                                    </path>
+                                </svg>
+                                <span>Liked Videos</span>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M21 3H3a2 2 0 00-2 2v14a2 2 0 002 2h18a2 2 0 002-2V5a2 2 0 00-2-2ZM3 19V5h18v14H3Zm13-7L9.5 8v8l6.5-4Z">
+                                    </path>
+                                </svg>
+                                <span>Your Videos</span>
+                            </div>
+                        </div>
+                        <div class="menu-content__section">
+                            <div class="menu-content__item menu-content__item-submenu">
+                                <span>Explore</span>
+                                <svg class="menu-content__item-submenu-img" xmlns="http://www.w3.org/2000/svg"
+                                    height="1em" viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M8.793 5.293a1 1 0 000 1.414L14.086 12l-5.293 5.293a1 1 0 101.414 1.414L16.914 12l-6.707-6.707a1 1 0 00-1.414 0Z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M11 2.766v10.99a4.5 4.5 0 101.994 3.976L13 17.5V9.2l5.485 3.292A1 1 0 0020 11.634V6.966a1 1 0 00-.485-.857l-7-4.2A1 1 0 0011 2.766Zm2 4.102V4.533l5 3v2.335l-5-3ZM8.5 15a2.5 2.5 0 110 5.001A2.5 2.5 0 018.5 15Z">
+                                    </path>
+                                </svg>
+                                <span>Music</span>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M15.97 2.615 12 4.998 8.03 2.615a2 2 0 00-2.06 0l-5 3A2 2 0 000 7.33v7.34a2 2 0 00.97 1.715l10 6c.634.38 1.426.38 2.06 0l10-6A1.998 1.998 0 0024 14.67V7.33a2 2 0 00-.97-1.715l-5-3a2 2 0 00-2.06 0ZM12 7.33l5-3 5 3v7.34l-10 6-10-6V7.33l5-3 5 3ZM7 7.5a1 1 0 00-1 1v1.502H4.5a1 1 0 000 2H6V13.5a1 1 0 102 0v-1.498h1.5a1 1 0 000-2H8V8.5a1 1 0 00-1-1Zm11.5 1.502a1.5 1.5 0 100 3 1.5 1.5 0 000-3Zm-4 2a1.5 1.5 0 100 3 1.5 1.5 0 000-3Z">
+                                    </path>
+                                </svg>
+                                <span>Gaming</span>
+                            </div>
+                            <div class="menu-content__item">
+                                <svg class="menu-content__item-icon" xmlns="http://www.w3.org/2000/svg" height="1em"
+                                    viewBox="0 0 24 24" width="1em" focusable="false" aria-hidden="true">
+                                    <path
+                                        d="M17.5 1h-11A1.5 1.5 0 005 2.5V4H2a1 1 0 00-1 1v3a5 5 0 004.669 4.987 7.01 7.01 0 004.72 3.826l-2.926 4.655A1 1 0 008.31 23h7.38a1 1 0 00.847-1.532l-2.927-4.657a7.01 7.01 0 004.72-3.824A5 5 0 0023 8V5a1 1 0 00-1-1h-3V2.5A1.5 1.5 0 0017.5 1ZM7 10V3h10v7a5 5 0 11-10 0ZM3 8V6h2v4c0 .283.017.565.052.845A3 3 0 013 8Zm16 2V6h2v2a3 3 0 01-2.053 2.845c.034-.277.052-.559.053-.845Zm-8.88 11L12 18.008 13.88 21h-3.76Z">
+                                    </path>
+                                </svg>
+                                <span>Sport</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="youtube-logo">
+                        <svg color-interpolation-filters="sRGB" style="display:none">
+                            <defs>
+                                <filter id="youtube-logo-glass">
+                                    <feImage href="./assets/glassMaterial/magnifying-map.png" x="0" y="0"
+                                        preserveAspectRatio="none" result="magnifying_displacement_map"></feImage>
+                                    <feDisplacementMap in="SourceGraphic" in2="magnifying_displacement_map" scale="9"
+                                        xChannelSelector="R" yChannelSelector="G" result="magnified_source">
+                                    </feDisplacementMap>
+                                    <feGaussianBlur in="magnified_source" stdDeviation="0" result="blurred_source">
+                                    </feGaussianBlur>
+                                    <feImage href="./assets/glass-tube-logo-displacement.png" x="0" y="10" width="93"
+                                        height="20" result="displacement_map"></feImage>
+                                    <feDisplacementMap in="blurred_source" in2="displacement_map" scale="93"
+                                        xChannelSelector="R" yChannelSelector="G" result="displaced">
+                                    </feDisplacementMap>
+                                    <feComponentTransfer in="displaced_saturated" result="res">
+                                        <feFuncA type="linear" slope="0.5"></feFuncA>
+                                    </feComponentTransfer>
+                                    <feBlend in="res" in2="withSaturation" mode="normal"></feBlend>
+                                </filter>
+                            </defs>
+                        </svg>
+                        <svg class="svg-logo" xmlns="http://www.w3.org/2000/svg" id="yt-ringo2-svg_yt6" width="93"
+                            height="20" viewBox="0 0 93 20" focusable="false" aria-hidden="true"
+                            style="pointer-events: none; display: inherit; width: 100%; height: 100%;">
+                            <g>
+                                <path
+                                    d="M14.4848 20C14.4848 20 23.5695 20 25.8229 19.4C27.0917 19.06 28.0459 18.08 28.3808 16.87C29 14.65 29 9.98 29 9.98C29 9.98 29 5.34 28.3808 3.14C28.0459 1.9 27.0917 0.94 25.8229 0.61C23.5695 0 14.4848 0 14.4848 0C14.4848 0 5.42037 0 3.17711 0.61C1.9286 0.94 0.954148 1.9 0.59888 3.14C0 5.34 0 9.98 0 9.98C0 9.98 0 14.65 0.59888 16.87C0.954148 18.08 1.9286 19.06 3.17711 19.4C5.42037 20 14.4848 20 14.4848 20Z"
+                                    class="youtube-logo__red-button"></path>
+                                <path class="youtube-logo__white-button" d="M19 10L11.5 5.75V14.25L19 10Z"></path>
+                            </g>
+                            <g class="youtube-logo__text">
+                                <path
+                                    d="M37.1384 18.8999V13.4399L40.6084 2.09994H38.0184L36.6984 7.24994C36.3984 8.42994 36.1284 9.65994 35.9284 10.7999H35.7684C35.6584 9.79994 35.3384 8.48994 35.0184 7.22994L33.7384 2.09994H31.1484L34.5684 13.4399V18.8999H37.1384Z">
+                                </path>
+                                <path
+                                    d="M44.1003 6.29994C41.0703 6.29994 40.0303 8.04994 40.0303 11.8199V13.6099C40.0303 16.9899 40.6803 19.1099 44.0403 19.1099C47.3503 19.1099 48.0603 17.0899 48.0603 13.6099V11.8199C48.0603 8.44994 47.3803 6.29994 44.1003 6.29994ZM45.3903 14.7199C45.3903 16.3599 45.1003 17.3899 44.0503 17.3899C43.0203 17.3899 42.7303 16.3499 42.7303 14.7199V10.6799C42.7303 9.27994 42.9303 8.02994 44.0503 8.02994C45.2303 8.02994 45.3903 9.34994 45.3903 10.6799V14.7199Z">
+                                </path>
+                                <path
+                                    d="M52.2713 19.0899C53.7313 19.0899 54.6413 18.4799 55.3913 17.3799H55.5013L55.6113 18.8999H57.6012V6.53994H54.9613V16.4699C54.6812 16.9599 54.0312 17.3199 53.4212 17.3199C52.6512 17.3199 52.4113 16.7099 52.4113 15.6899V6.53994H49.7812V15.8099C49.7812 17.8199 50.3613 19.0899 52.2713 19.0899Z">
+                                </path>
+                                <path
+                                    d="M62.8261 18.8999V4.14994H65.8661V2.09994H57.1761V4.14994H60.2161V18.8999H62.8261Z">
+                                </path>
+                                <path
+                                    d="M67.8728 19.0899C69.3328 19.0899 70.2428 18.4799 70.9928 17.3799H71.1028L71.2128 18.8999H73.2028V6.53994H70.5628V16.4699C70.2828 16.9599 69.6328 17.3199 69.0228 17.3199C68.2528 17.3199 68.0128 16.7099 68.0128 15.6899V6.53994H65.3828V15.8099C65.3828 17.8199 65.9628 19.0899 67.8728 19.0899Z">
+                                </path>
+                                <path
+                                    d="M80.6744 6.26994C79.3944 6.26994 78.4744 6.82994 77.8644 7.73994H77.7344C77.8144 6.53994 77.8744 5.51994 77.8744 4.70994V1.43994H75.3244L75.3144 12.1799L75.3244 18.8999H77.5444L77.7344 17.6999H77.8044C78.3944 18.5099 79.3044 19.0199 80.5144 19.0199C82.5244 19.0199 83.3844 17.2899 83.3844 13.6099V11.6999C83.3844 8.25994 82.9944 6.26994 80.6744 6.26994ZM80.7644 13.6099C80.7644 15.9099 80.4244 17.2799 79.3544 17.2799C78.8544 17.2799 78.1644 17.0399 77.8544 16.5899V9.23994C78.1244 8.53994 78.7244 8.02994 79.3944 8.02994C80.4744 8.02994 80.7644 9.33994 80.7644 11.7299V13.6099Z">
+                                </path>
+                                <path
+                                    d="M92.6517 11.4999C92.6517 8.51994 92.3517 6.30994 88.9217 6.30994C85.6917 6.30994 84.9717 8.45994 84.9717 11.6199V13.7899C84.9717 16.8699 85.6317 19.1099 88.8417 19.1099C91.3817 19.1099 92.6917 17.8399 92.5417 15.3799L90.2917 15.2599C90.2617 16.7799 89.9117 17.3999 88.9017 17.3999C87.6317 17.3999 87.5717 16.1899 87.5717 14.3899V13.5499H92.6517V11.4999ZM88.8617 7.96994C90.0817 7.96994 90.1717 9.11994 90.1717 11.0699V12.0799H87.5717V11.0699C87.5717 9.13994 87.6517 7.96994 88.8617 7.96994Z">
+                                </path>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </template>
+        </youtube-menu>
+
+        <youtube-search>
+            <template shadowrootmode="open">
+                <link rel="stylesheet" href="/src/features/youtube-search/index.css">
+
+                <input id="search" class="search-input" type="text" placeholder="Search..." />
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960"
+                    width="1em">
+                    <path
+                        d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z" />
+                </svg>
+            </template>
+        </youtube-search>
+        <youtube-user-navigate>
+            <template shadowrootmode="open">
+                <link rel="stylesheet" href="/src/features/youtube-user-navigate/index.css">
+
+                <div class="user">
+                    <img src="/assets/user.webp" alt="D" />
+                </div>
+            </template>
+        </youtube-user-navigate>
     </header>
 
-    <main class="main" data-id="storybook-main">
-        <h3 class="main__item-caption">Glass Button</h3>
-        <div class="main__storybook-item">
-            <glass-button class="glass-button__animated-icon">
-                <template shadowRootMode="open">
-                    <link rel="stylesheet" href="/src/features/theme/glass/components/glass-button/index.css">
+    <footer class="layer layer-footer" id="footer-controls">
+        <youtube-video-info class="layer-footer__video-info">
+            <template shadowrootmode="open">
+                <link rel="stylesheet" href="/src/features/youtube-video-info/index.css">
 
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                        <path
-                            d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z" />
-                    </svg>
-                    <span class="text">Copy</span>
-                </template>
-
-            </glass-button>
-        </div>
-
-        <!-- <h3 class="main__item-caption">Glass Toggler</h3>
-        <div class="main__storybook-item">
-            <glass-toggler>
-                <template shadowRootMode="open">
-                    <link rel="stylesheet" href="/features/theme/glass/components/glass-toggler/index.css">
-
-                    <div class="toggle" data-id="toggle"></div>
-                </template>
-            </glass-toggler>
-        </div>
-
-        <h3 class="main__item-caption">Glass Tabs</h3>
-        <div class="main__storybook-item">
-            <glass-tabs active-tab="code">
-                <template shadowRootMode="open">
-                    <link rel="stylesheet" href="/features/theme/glass/components/glass-tabs/index.css">
-
-                    <div class="tabs-navigation" data-id="tabs-navigation">
-                        <div class="active-indicator" data-id="active-indicator"></div>
-                        <slot name="tab-header"></slot>
+                <h1 class="title">Introducing Liquid Glass | Apple</h1>
+                <header class="header">
+                    <div class="channel">
+                        <img class="channel__logo"
+                            src="https://yt3.ggpht.com/s5hlNKKDDQWjFGzYNnh8UeOW2j2w6id-cZGx7GdAA3d5Fu7zEi7ZMXEyslysuQUKigXNxtAB=s88-c-k-c0x00ffffff-no-rj"
+                            alt="" />
+                        <div class="channel__info-wrapper">
+                            <h2 class="channel__name">Apple</h2>
+                            <span class="channel__info">20.5m subscribers</span>
+                        </div>
+                        <div class="channel__subscribe-button-wrapper">
+                            <button class="channel__subscribe-button">Subscribe</button>
+                        </div>
                     </div>
-                    <slot name="tab-content"></slot>
-                </template>
-
-                <div slot="tab-header" data-tab-name="code" class="tabs__header-item">
-                    <svg class="tabs__header-item-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                        <path
-                            d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z" />
-                    </svg>
-                    <span>Code</span>
-                </div>
-                <div slot="tab-header" data-tab-name="tab-2" class="tabs__header-item">
-                    <svg class="tabs__header-item-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                        <path
-                            d="M420-360q-17 0-28.5-11.5T380-400v-40h60v20h80v-40H420q-17 0-28.5-11.5T380-500v-60q0-17 11.5-28.5T420-600h120q17 0 28.5 11.5T580-560v40h-60v-20h-80v40h100q17 0 28.5 11.5T580-460v60q0 17-11.5 28.5T540-360H420Zm260 0q-17 0-28.5-11.5T640-400v-40h60v20h80v-40H680q-17 0-28.5-11.5T640-500v-60q0-17 11.5-28.5T680-600h120q17 0 28.5 11.5T840-560v40h-60v-20h-80v40h100q17 0 28.5 11.5T840-460v60q0 17-11.5 28.5T800-360H680Zm-520 0q-17 0-28.5-11.5T120-400v-160q0-17 11.5-28.5T160-600h120q17 0 28.5 11.5T320-560v40h-60v-20h-80v120h80v-20h60v40q0 17-11.5 28.5T280-360H160Z" />
-                    </svg>
-                    <span>Styles</span>
-                </div>
-                <div slot="tab-header" data-tab-name="tab-3" class="tabs__header-item">
-                    <svg class="tabs__header-item-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                        <path
-                            d="M460-420h200v-80H460v80Zm-60 60v-200h320v200H400ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h640v-400H160v400Z" />
-                    </svg>
-                    <span>Site</span>
-                </div>
-
-                <div slot="tab-content" name="code" class="tabs__content-item">Tab 1 content</div>
-                <div slot="tab-content" name="tab-2" class="tabs__content-item">Tab 2 content</div>
-                <div slot="tab-content" name="tab-3" class="tabs__content-item">Tab 3 content</div>
-            </glass-tabs>
-        </div>
-
-        <div class="main__storybook-item">
-            <glass-slider delta-x="200">
-                <template shadowRootMode="open">
-                    <link rel="stylesheet" href="/features/theme/glass/components/glass-slider/index.css">
-
-                    <div class="navigation-control navigation-control__left" tabindex="0" data-control="prev">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" height="1em" width="1em">
-                            <path d="M642-48 209-480l433-432 103 103-329 329 329 329L642-48Z" />
-                        </svg>
-                    </div>
-                    <div class="navigation-control navigation-control__right" tabindex="0" data-control="next">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em">
-                            <path d="M321-48 218-151l329-329-329-329 103-103 432 432L321-48Z" />
-                        </svg>
-                    </div>
-                    <slot class="slides" data-id="slides"></slot>
-                </template>
-
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-                <div class="glass-slider__item" data-id="slider-item"></div>
-            </glass-slider>
-        </div>
-
-
-        <h2 class="main__title">Form</h2>
-
-        <div class="main__storybook-item">
-            <glass-email-input name="email" required email-pattern required-message="Email is required"
-                invalid-message="Email is invalid" max-length="20">
-                <template shadowRootMode="open">
-                    <link rel="stylesheet" href="/features/theme/glass/components/glass-email-input/index.css">
-                    <label for="_email" class="label">Email</label>
-                    <div class="input-container" data-id="input-container">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                            <path
-                                d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480v58q0 59-40.5 100.5T740-280q-35 0-66-15t-52-43q-29 29-65.5 43.5T480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480v58q0 26 17 44t43 18q26 0 43-18t17-44v-58q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93h200v80H480Zm0-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z" />
-                        </svg>
-                        <input name="_email" placeholder="Enter your Email" class="input" data-id="input" />
-                    </div>
-                    <div class="error-message" data-id="error-message">
-                        <slot name="error-value-missing" hidden></slot>
-                    </div>
-                </template>
-            </glass-email-input>
-        </div>
-
-        <div class="main__storybook-item">
-            <glass-password-input name="password" required password-pattern required-message="Password is required"
-                invalid-message="Password is invalid" max-length="20">
-                <template shadowRootMode="open">
-                    <link rel="stylesheet" href="/features/theme/glass/components/glass-password-input/index.css">
-                    <label for="password" class="label">Pasword</label>
-                    <div class="input-container" data-id="input-container">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                            <path
-                                d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z" />
-                        </svg>
-                        <input id="password" placeholder="Enter your Password" class="input" type="text"
-                            data-id="input" />
-                    </div>
-                    <div class="error-message" data-id="error-message">
-                        <slot name="error-value-missing" hidden></slot>
-                    </div>
-                </template>
-            </glass-password-input>
-        </div>
-
-        <div class="main__storybook-item">
-            <glass-phone-input name="phone" required required-message="Phone is required" pattern="+375 (__) ___-__-__"
-                replace-token="_">
-                <template shadowRootMode="open">
-                    <link rel="stylesheet" href="/features/theme/glass/components/glass-phone-input/index.css">
-                    <label for="phone" class="label">Phone</label>
-                    <div class="input-container" data-id="input-container">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                            <path
-                                d="M162-120q-18 0-30-12t-12-30v-162q0-13 9-23.5t23-14.5l138-28q14-2 28.5 2.5T342-374l94 94q38-22 72-48.5t65-57.5q33-32 60.5-66.5T681-524l-97-98q-8-8-11-19t-1-27l26-140q2-13 13-22.5t25-9.5h162q18 0 30 12t12 30q0 125-54.5 247T631-329Q531-229 409-174.5T162-120Zm556-480q17-39 26-79t14-81h-88l-18 94 66 66ZM360-244l-66-66-94 20v88q41-3 81-14t79-28Zm358-356ZM360-244Z" />
-                        </svg>
-                        <input id="phone" class="input" data-id="input" type="tel" />
-                    </div>
-                    <div class="error-message" data-id="error-message">
-                        <slot name="error-value-missing" hidden></slot>
-                    </div>
-                </template>
-            </glass-phone-input>
-        </div>
-
-        <div class="main__storybook-item">
-            <glass-email-signin-form>
-                <template shadowRootMode="open">
-                    <link rel="stylesheet" href="/features/theme/glass/components/glass-email-signin-form/index.css">
-
-                    <form novalidate>
-                        <glass-email-input name="email" required email-pattern required-message="Email is required"
-                            invalid-message="Email is invalid" max-length="40">
-                            <template shadowRootMode="open">
-                                <link rel="stylesheet"
-                                    href="/features/theme/glass/components/glass-email-input/index.css">
-                                <label for="email" class="label">Email</label>
-                                <div class="input-container" data-id="input-container">
-                                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                                        <path
-                                            d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480v58q0 59-40.5 100.5T740-280q-35 0-66-15t-52-43q-29 29-65.5 43.5T480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480v58q0 26 17 44t43 18q26 0 43-18t17-44v-58q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93h200v80H480Zm0-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z" />
-                                    </svg>
-                                    <input id="email" placeholder="Enter your Email" class="input" type="text"
-                                        inputmode="email" autocomplete="email" data-id="input" />
-                                </div>
-                                <div class="error-message" data-id="error-message">
-                                    <slot name="error-value-missing" hidden></slot>
-                                </div>
-                            </template>
-                        </glass-email-input>
-
-                        <glass-password-input name="password" required password-pattern
-                            required-message="Password is required" invalid-message="Password is invalid"
-                            max-length="20">
-                            <template shadowRootMode="open">
-                                <link rel="stylesheet"
-                                    href="/features/theme/glass/components/glass-password-input/index.css">
-                                <label for="password" class="label">Pasword</label>
-                                <div class="input-container" data-id="input-container">
-                                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-                                        <path
-                                            d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z" />
-                                    </svg>
-                                    <input id="password" class="input" data-id="input"
-                                        placeholder="Enter your Password" />
-                                </div>
-                                <div class="error-message" data-id="error-message">
-                                    <slot name="error-value-missing" hidden></slot>
-                                </div>
-                            </template>
-                        </glass-password-input>
-
-                        <glass-button type="submit" class="glass-button__animated-icon glass-button__dark login-button">
-                            <template shadowRootMode="open">
-                                <link rel="stylesheet" href="/features/theme/glass/components/glass-button/index.css">
-
-                                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                    <div class="header__buttons">
+                        <div class="header__button reaction-buttons">
+                            <button>
+                                <svg xmlns="http://www.w3.org/2000/svg" height="1.5em" viewBox="0 -960 960 960"
+                                    width="1.5em" fill="var(--color)">
                                     <path
-                                        d="M475.48-100.78v-106h277.74v-546.44H475.48v-106h277.74q44.3 0 75.15 30.85 30.85 30.85 30.85 75.15v546.44q0 44.3-30.85 75.15-30.85 30.85-75.15 30.85H475.48Zm-97.52-152.09-73.66-75.52L402.91-427H100.78v-106h302.13l-98.61-98.61 73.66-75.52L604.52-480 377.96-252.87Z" />
+                                        d="M720-120H280v-520l280-280 50 50q7 7 11.5 19t4.5 23v14l-44 174h258q32 0 56 24t24 56v80q0 7-2 15t-4 15L794-168q-9 20-30 34t-44 14Zm-360-80h360l120-280v-80H480l54-220-174 174v406Zm0-406v406-406Zm-80-34v80H160v360h120v80H80v-520h200Z" />
                                 </svg>
-                                <span class="text">Login</span>
-                            </template>
-                        </glass-button>
-                    </form>
-                </template>
-            </glass-email-signin-form>
-        </div> -->
+                                <span>71k</span>
+                            </button>
+                            <button>
+                                <svg xmlns="http://www.w3.org/2000/svg" height="1.5em" viewBox="0 -960 960 960"
+                                    width="1.5em" fill="var(--color)">
+                                    <path
+                                        d="M240-840h440v520L400-40l-50-50q-7-7-11.5-19t-4.5-23v-14l44-174H120q-32 0-56-24t-24-56v-80q0-7 2-15t4-15l120-282q9-20 30-34t44-14Zm360 80H240L120-480v80h360l-54 220 174-174v-406Zm0 406v-406 406Zm80 34v-80h120v-360H680v-80h200v520H680Z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button class="header__button">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="var(--color)" height="1.5em"
+                                viewBox="0 0 24 24" width="1.5em" focusable="false" aria-hidden="true">
+                                <path
+                                    d="M10 3.158V7.51c-5.428.223-8.27 3.75-8.875 11.199-.04.487-.07.975-.09 1.464l-.014.395c-.014.473.578.684.88.32.302-.368.61-.73.925-1.086l.244-.273c1.79-1.967 3-2.677 4.93-2.917a18.011 18.011 0 012-.112v4.346a1 1 0 001.646.763l9.805-8.297 1.55-1.31-1.55-1.31-9.805-8.297A1 1 0 0010 3.158Zm2 6.27v.002-4.116l7.904 6.688L12 18.689v-4.212l-2.023.024c-1.935.022-3.587.17-5.197 1.024a9 9 0 00-1.348.893c.355-1.947.916-3.39 1.63-4.425 1.062-1.541 2.607-2.385 5.02-2.485L12 9.428Z">
+                                </path>
+                            </svg>
+                            <span>Share</span>
+                        </button>
+                        <button class="header__button">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="var(--color)" height="1.5em"
+                                viewBox="0 0 24 24" width="1.5em" focusable="false" aria-hidden="true">
+                                <path
+                                    d="M12 2a1 1 0 00-1 1v11.586l-4.293-4.293a1 1 0 10-1.414 1.414L12 18.414l6.707-6.707a1 1 0 10-1.414-1.414L13 14.586V3a1 1 0 00-1-1Zm7 18H5a1 1 0 000 2h14a1 1 0 000-2Z">
+                                </path>
+                            </svg>
+                            <span>Download</span>
+                        </button>
+                        <button class="header__button">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="1.5em" viewBox="0 -960 960 960"
+                                width="1.5em" fill="var(--color)">
+                                <path
+                                    d="M240-400h480v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80ZM880-80 720-240H160q-33 0-56.5-23.5T80-320v-480q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v720ZM160-320h594l46 45v-525H160v480Zm0 0v-480 480Z" />
+                            </svg>
+                            <span>Comments</span>
+                        </button>
+                    </div>
+                </header>
+                <main class="main">
+                    <div class="main__statistic">
+                        <span class="main__statistic-text">3.6m views</span>
+                        <span class="main__statistic-text">5m ago</span>
+                        <span class="main__statistic-text-secondary">#LiquidGlass #WWDC25 #Apple</span>
+                    </div>
+                    <p class="main__description">Some Description</p>
+                </main>
+            </template>
+        </youtube-video-info>
+        <youtube-video-controls id="video-controls">
+            <template shadowrootmode="open">
+                <link rel="stylesheet" href="/src/features/youtube-video-controls/index.css">
 
-    </main>
+                <div class="player-bar-wrapper">
+                    <div data-id="player-bar" class="player-bar"></div>
+                    <div class="player-indicator"></div>
+                </div>
+
+                <div class="bottom-controls">
+                    <div class="bottom-controls__side">
+                        <button name="play-button" class="control-button control-icon-button" data-id="glass-icon-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em"
+                                fill="var(--color-transparent)">
+                                <path data-id="control-play-path" d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z" />
+                                <path data-id="control-pause-path" style="visibility: hidden;" d="M520-200v-560h240v560H520Zm-320 0v-560h240v560H200Zm400-80h80v-400h-80v400Zm-320 0h80v-400h-80v400Zm0-400v400-400Zm320 0v400-400Z"/>
+                            </svg>
+                        </button>
+                        <button class="control-button control-icon-button" data-id="glass-icon-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em"
+                                fill="var(--color-transparent)">
+                                <path
+                                    d="M560-131v-82q90-26 145-100t55-168q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm440 40v-322q47 22 73.5 66t26.5 96q0 51-26.5 94.5T560-320ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z" />
+                            </svg>
+                        </button>
+                        <button class="control-button control-text-button" data-id="video-name-button">Introducing Liquid Glass | Apple</button>
+                    </div>
+
+                    <div class="bottom-controls__side">
+                        <div class="control-button__wrapper">
+                            <button class="control-button control-icon-button" data-id="glass-icon-button"
+                                name="settings">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960"
+                                    width="1em" fill="var(--color-transparent)">
+                                    <path
+                                        d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z" />
+                                </svg>
+                            </button>
+                            <div class="settings-menu" data-id="settings-menu">
+                                <div class="settings-menu__item">
+                                    <svg class="settings-menu__item-icon" xmlns="http://www.w3.org/2000/svg"
+                                        height="1em" viewBox="0 -960 960 960" width="1em" fill="var(--color)">
+                                        <path
+                                            d="m798-322-62-62q44-41 69-97t25-119q0-63-25-118t-69-96l62-64q56 53 89 125t33 153q0 81-33 153t-89 125ZM670-450l-64-64q18-17 29-38.5t11-47.5q0-26-11-47.5T606-686l64-64q32 29 50 67.5t18 82.5q0 44-18 82.5T670-450Zm-310 10q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM40-120v-112q0-33 17-62t47-44q51-26 115-44t141-18q77 0 141 18t115 44q30 15 47 44t17 62v112H40Zm80-80h480v-32q0-11-5.5-20T580-266q-36-18-92.5-36T360-320q-71 0-127.5 18T140-266q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-600q0-33-23.5-56.5T360-680q-33 0-56.5 23.5T280-600q0 33 23.5 56.5T360-520Zm0-80Zm0 400Z" />
+                                    </svg>
+                                    <span class="settings-menu__item-text">Audio track (18)</span>
+                                </div>
+                                <div class="settings-menu__item">
+                                    <svg class="settings-menu__item-icon" xmlns="http://www.w3.org/2000/svg"
+                                        height="1em" viewBox="0 -960 960 960" width="1em" fill="var(--color)">
+                                        <path
+                                            d="M240-320h320v-80H240v80Zm400 0h80v-80h-80v80ZM240-480h80v-80h-80v80Zm160 0h320v-80H400v80ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h640v-480H160v480Zm0 0v-480 480Z" />
+                                    </svg>
+                                    <span class="settings-menu__item-text">Subtitles/CC(1)</span>
+                                </div>
+                                <div class="settings-menu__item">
+                                    <svg class="settings-menu__item-icon" xmlns="http://www.w3.org/2000/svg"
+                                        height="1em" viewBox="0 -960 960 960" width="1em" fill="var(--color)">
+                                        <path
+                                            d="M418-340q24 24 62 23.5t56-27.5l224-336-336 224q-27 18-28.5 55t22.5 61Zm62-460q59 0 113.5 16.5T696-734l-76 48q-33-17-68.5-25.5T480-720q-133 0-226.5 93.5T160-400q0 42 11.5 83t32.5 77h552q23-38 33.5-79t10.5-85q0-36-8.5-70T766-540l48-76q30 47 47.5 100T880-406q1 57-13 109t-41 99q-11 18-30 28t-40 10H204q-21 0-40-10t-30-28q-26-45-40-95.5T80-400q0-83 31.5-155.5t86-127Q252-737 325-768.5T480-800Zm7 313Z" />
+                                    </svg>
+                                    <span class="settings-menu__item-text">Playback speed</span>
+                                </div>
+                                <div class="settings-menu__item">
+                                    <svg class="settings-menu__item-icon" xmlns="http://www.w3.org/2000/svg"
+                                        height="1em" viewBox="0 -960 960 960" width="1em" fill="var(--color)">
+                                        <path
+                                            d="M440-120v-240h80v80h320v80H520v80h-80Zm-320-80v-80h240v80H120Zm160-160v-80H120v-80h160v-80h80v240h-80Zm160-80v-80h400v80H440Zm160-160v-240h80v80h160v80H680v80h-80Zm-480-80v-80h400v80H120Z" />
+                                    </svg>
+                                    <span class="settings-menu__item-text">Quality</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="control-button control-icon-button" data-id="glass-icon-button"
+                            name="fullscreen">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em"
+                                fill="var(--color-transparent)">
+                                <path
+                                    d="M120-120v-200h80v120h120v80H120Zm520 0v-80h120v-120h80v200H640ZM120-640v-200h200v80H200v120h-80Zm640 0v-120H640v-80h200v200h-80Z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </youtube-video-controls>
+    </footer>
+
 
     <script type="module" src="/src/main.js"></script>
 </body>

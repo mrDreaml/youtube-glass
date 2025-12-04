@@ -1,0 +1,17 @@
+:host {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.video-wrapper {
+    height: 100%;
+    transform: scale(1.2);
+}
+
+.event-handler {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}

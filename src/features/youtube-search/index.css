@@ -1,0 +1,41 @@
+:host {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    height: 2.5em;
+    padding: 0 1em;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+:host(:hover) {
+    background-color: var(--color-2-transparent);
+    border-radius: 2.5em;
+
+    .search-icon {
+        fill: var(--color) !important;
+    }
+
+}
+
+.search-input {
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: var(--color);
+
+    &::placeholder {
+        color: var(--color-2);
+    }
+}
+
+.search-icon {
+    width: 1em;
+    height: 1em;
+    position: relative;
+    left: -1px;
+    fill: var(--color-2);
+}

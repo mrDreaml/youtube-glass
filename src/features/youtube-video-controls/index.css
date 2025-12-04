@@ -1,0 +1,125 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+    width: 100%;
+    padding: 1em;
+    box-sizing: border-box;
+    position: relative;
+}
+
+:host(:hover) {
+    .player-bar {
+        background-color: var(--color-2-transparent);
+        transform: scaleY(2);
+    }
+    .player-bar::after {
+        opacity: 1;
+    }
+
+    .player-indicator {
+        visibility: visible;
+    }
+}
+
+.player-bar-wrapper {
+     width: 100%;
+     position: relative;
+}
+
+.player-bar {
+    width: 100%;
+    height: 5px;
+    border-radius: 1em;
+    background-color: transparent;
+    
+    &::after {
+        content: '';
+        display: block;
+        width: var(--progress, 0);
+        height: 100%;
+        background-image: linear-gradient(90deg, #f00, rgb(255, 0, 149));
+        border-radius: 1em;
+        opacity: .2;
+    }
+}
+
+.player-indicator {
+    position: absolute;
+    left: calc(var(--progress) - .5em);
+    top: -.3em;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    background-color: #f00000;
+    visibility: hidden;
+}
+
+.bottom-controls {
+    display: flex;
+    justify-content: space-between;
+}
+
+.bottom-controls__side {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+}
+
+.control-button__wrapper {
+    position: relative;
+}
+
+.control-button {
+    border: none;
+    border-radius: 1em;
+    background-color: transparent;
+    color: var(--color-transparent);
+    position: relative;
+    box-sizing: border-box;
+
+    &:hover {
+        background-color: var(--color-2-transparent);
+    }
+}
+
+.settings-menu {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    border-radius: 1em;
+    padding: .5em;
+}
+
+.settings-menu__item {
+    line-height: 1em;
+    display: flex;
+    gap: 1em;
+    border-radius: 1em;
+    padding: .5em;
+    cursor: default;
+
+    &:hover {
+        background-color: var(--color-2-transparent);
+    }
+}
+
+.control-icon-button {
+    border-radius: 50%;
+    padding: 0;
+    line-height: 0;
+    font-size: 1.5em;
+    height: 40px;
+    width: 40px;
+}
+
+.control-text-button {
+    font-size: 1em;
+    height: 40px;
+    padding: 0 1em;
+    border-radius: 2em;
+}

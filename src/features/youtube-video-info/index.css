@@ -1,0 +1,121 @@
+:host {
+    border-radius: 2em;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    gap: 1em;
+    padding: 1em;
+    margin: 0 1em 1em 1em;
+    background-color: transparent;
+}
+
+.title {
+    margin: 0;
+    text-shadow: 1px 1px 3px #00000030;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.channel {
+    display: flex;
+    gap: .5em;
+}
+
+.channel__logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.channel__name {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+.channel__info-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.channel__info {
+    font-size: .8em;
+}
+
+.channel__subscribe-button-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.channel__subscribe-button {
+    margin-left: 1em;
+    border-radius: 2em;
+    background-color: var(--color);
+    border: none;
+    padding: .8em 1em;
+    font-weight: bold;
+}
+
+.header__buttons {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+}
+
+.header__button {
+    border: none;
+    border-radius: 2em;
+    padding: 0 1em;
+    height: 38px;
+    font-weight: bold;
+    background-color: transparent;
+    box-shadow: 0 0 3px #00000020;
+    color: var(--color);
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    font-size: .8em;
+
+    &:hover {
+        background-color: var(--color-2-transparent);
+    }
+}
+
+.reaction-buttons {
+    display: flex;
+    align-items: center;
+
+    button {
+        background-color: transparent;
+        border: none;
+        color: inherit;
+        display: flex;
+        align-items: center;
+        gap: .5em;
+
+        &:first-child::after {
+            content: '';
+            width: 1px;
+            height: 1.2em;
+            background-color: var(--color-transparent);
+
+        }
+    }
+}
+
+.main {
+    padding: 1em;
+    text-shadow: 0 0 3px #00000030;
+}
+
+.main__statistic {
+    font-size: .8em;
+    font-weight: bold;
+}
+
+.main__statistic-text-secondary {
+    margin-left: 1em;
+}
