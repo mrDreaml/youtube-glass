@@ -23,7 +23,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
     <script src="https://www.youtube.com/iframe_api"></script>
-    <link>
 
     <style>
         *:not(:defined) {
@@ -36,7 +35,9 @@
     <main class="layer layer-main">
         <youtube-video id="video" pause>
             <template shadowrootmode="open">
-                <link rel="stylesheet" href="/src/features/youtube-video/index.css">
+                <style>
+                    @import '/src/features/youtube-video/index.css';
+                </style>
                 <div data-id="event-hanlder" class="event-handler"></div>
                 <div class="video-wrapper">
                     <div data-id="video"></div>
@@ -48,7 +49,9 @@
     <header class="layer layer-header" id="header-controls">
         <youtube-menu>
             <template shadowrootmode="open">
-                <link rel="stylesheet" href="/src/features/youtube-menu/index.css">
+                <style>
+                    @import '/src/features/youtube-menu/index.css';
+                </style>
 
                 <div class="menu-button-wrapper">
                     <button class="menu-button" name="menu-button">
@@ -265,7 +268,9 @@
 
         <youtube-search>
             <template shadowrootmode="open">
-                <link rel="stylesheet" href="/src/features/youtube-search/index.css">
+                <style>
+                    @import '/src/features/youtube-search/index.css';
+                </style>
 
                 <input id="search" class="search-input" type="text" placeholder="Search..." />
                 <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960"
@@ -277,7 +282,9 @@
         </youtube-search>
         <youtube-user-navigate>
             <template shadowrootmode="open">
-                <link rel="stylesheet" href="/src/features/youtube-user-navigate/index.css">
+                <style>
+                    @import '/src/features/youtube-user-navigate/index.css';
+                </style>
 
                 <div class="user">
                     <img src="/assets/user.webp" alt="D" />
@@ -289,7 +296,9 @@
     <footer class="layer layer-footer" id="footer-controls">
         <youtube-video-info class="layer-footer__video-info">
             <template shadowrootmode="open">
-                <link rel="stylesheet" href="/src/features/youtube-video-info/index.css">
+                <style>
+                    @import '/src/features/youtube-video-info/index.css';
+                </style>
 
                 <h1 class="title">Introducing Liquid Glass | Apple</h1>
                 <header class="header">
@@ -363,7 +372,9 @@
         </youtube-video-info>
         <youtube-video-controls id="video-controls">
             <template shadowrootmode="open">
-                <link rel="stylesheet" href="/src/features/youtube-video-controls/index.css">
+                <style>
+                    @import '/src/features/youtube-video-controls/index.css';
+                </style>
 
                 <div class="player-bar-wrapper">
                     <div data-id="player-bar" class="player-bar"></div>
@@ -372,11 +383,14 @@
 
                 <div class="bottom-controls">
                     <div class="bottom-controls__side">
-                        <button name="play-button" class="control-button control-icon-button" data-id="glass-icon-button">
+                        <button name="play-button" class="control-button control-icon-button"
+                            data-id="glass-icon-button">
                             <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em"
                                 fill="var(--color-transparent)">
-                                <path data-id="control-play-path" d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z" />
-                                <path data-id="control-pause-path" style="visibility: hidden;" d="M520-200v-560h240v560H520Zm-320 0v-560h240v560H200Zm400-80h80v-400h-80v400Zm-320 0h80v-400h-80v400Zm0-400v400-400Zm320 0v400-400Z"/>
+                                <path data-id="control-play-path"
+                                    d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z" />
+                                <path data-id="control-pause-path" style="visibility: hidden;"
+                                    d="M520-200v-560h240v560H520Zm-320 0v-560h240v560H200Zm400-80h80v-400h-80v400Zm-320 0h80v-400h-80v400Zm0-400v400-400Zm320 0v400-400Z" />
                             </svg>
                         </button>
                         <button class="control-button control-icon-button" data-id="glass-icon-button">
@@ -386,7 +400,8 @@
                                     d="M560-131v-82q90-26 145-100t55-168q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm440 40v-322q47 22 73.5 66t26.5 96q0 51-26.5 94.5T560-320ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z" />
                             </svg>
                         </button>
-                        <button class="control-button control-text-button" data-id="video-name-button">Introducing Liquid Glass | Apple</button>
+                        <button class="control-button control-text-button" data-id="video-name-button">Introducing
+                            Liquid Glass | Apple</button>
                     </div>
 
                     <div class="bottom-controls__side">
