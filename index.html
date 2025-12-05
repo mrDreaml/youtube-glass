@@ -23,7 +23,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
     <script src="https://www.youtube.com/iframe_api"></script>
-
     <style>
         *:not(:defined) {
             opacity: 0;
@@ -47,7 +46,7 @@
     </main>
 
     <header class="layer layer-header" id="header-controls">
-        <youtube-menu>
+        <youtube-menu id="menu">
             <template shadowrootmode="open">
                 <style>
                     @import '/src/features/youtube-menu/index.css';
@@ -209,7 +208,7 @@
                         <svg color-interpolation-filters="sRGB" style="display:none">
                             <defs>
                                 <filter id="youtube-logo-glass">
-                                    <feImage href="./assets/glassMaterial/magnifying-map.png" x="0" y="0"
+                                    <feImage href="./assets/magnifying-map.png" x="0" y="0"
                                         preserveAspectRatio="none" result="magnifying_displacement_map"></feImage>
                                     <feDisplacementMap in="SourceGraphic" in2="magnifying_displacement_map" scale="9"
                                         xChannelSelector="R" yChannelSelector="G" result="magnified_source">
@@ -266,7 +265,7 @@
             </template>
         </youtube-menu>
 
-        <youtube-search>
+        <youtube-search id="search">
             <template shadowrootmode="open">
                 <style>
                     @import '/src/features/youtube-search/index.css';
@@ -294,7 +293,7 @@
     </header>
 
     <footer class="layer layer-footer" id="footer-controls">
-        <youtube-video-info class="layer-footer__video-info">
+        <youtube-video-info class="layer-footer__video-info" id="video-info">
             <template shadowrootmode="open">
                 <style>
                     @import '/src/features/youtube-video-info/index.css';

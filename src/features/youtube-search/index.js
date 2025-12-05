@@ -5,11 +5,7 @@ class YoutubeSearch extends HTMLElement {
     super();
   }
 
-  connectedCallback() {
-    this.#renderMaterial()
-  }
-
-  #renderMaterial() {
+  initGlass() {
     useGlassMaterial(this, {
       isShadow: true,
       style: {

@@ -1,17 +1,27 @@
 const DEFAULT_PARAMS = {
-    isShadow: false,
-    style: {
-        borderRadius: '1em'
-    },
-    scale: 90,
-    shadowScale: '8px',
-    strength: 0.9,
-    blur: 0,
-}
+  isShadow: false,
+  style: {
+    borderRadius: "1em",
+  },
+  scale: 90,
+  shadowScale: "8px",
+  strength: 0.9,
+  blur: 0,
+};
 
-export const useGlassMaterial = async (rootEl, { isShadow, style, shadowScale = DEFAULT_PARAMS.shadowScale,
-  scale = DEFAULT_PARAMS.scale, strength = DEFAULT_PARAMS.strength, blur = DEFAULT_PARAMS.blur, onReadyCallback  } = DEFAULT_PARAMS) => {
-    const shadowRoot = isShadow ? rootEl.shadowRoot : rootEl
+export const useGlassMaterial = async (
+  rootEl,
+  {
+    isShadow,
+    style,
+    shadowScale = DEFAULT_PARAMS.shadowScale,
+    scale = DEFAULT_PARAMS.scale,
+    strength = DEFAULT_PARAMS.strength,
+    blur = DEFAULT_PARAMS.blur,
+    onReadyCallback,
+  } = DEFAULT_PARAMS
+) => {
+  const shadowRoot = isShadow ? rootEl.shadowRoot : rootEl;
   shadowRoot.innerHTML += `
           <style data-id="temp-style">
             .__temp-shape-wrapper {
@@ -38,24 +48,24 @@ export const useGlassMaterial = async (rootEl, { isShadow, style, shadowScale = 
       </div>
     `;
 
-    const tempDieplacementShapeEl = shadowRoot.querySelector(
-      "[data-id=temp-shape-displacement]"
-    );
+  const tempDieplacementShapeEl = shadowRoot.querySelector(
+    "[data-id=temp-shape-displacement]"
+  );
 
-    const displacementImgBlob = await htmlToImage.toBlob(tempDieplacementShapeEl);
-    const displacementImgLink = URL.createObjectURL(displacementImgBlob);
+  const displacementImgBlob = await htmlToImage.toBlob(tempDieplacementShapeEl);
+  const displacementImgLink = URL.createObjectURL(displacementImgBlob);
 
-    shadowRoot.querySelector("[data-id=temp-shape-wrapper]").remove();
-    shadowRoot.querySelector("[data-id=temp-style]").remove();
-    const imageId = displacementImgLink.split("/").at(-1);
+  shadowRoot.querySelector("[data-id=temp-shape-wrapper]").remove();
+  shadowRoot.querySelector("[data-id=temp-style]").remove();
+  const imageId = displacementImgLink.split("/").at(-1);
 
-    rootEl.style.backdropFilter = `url(#${imageId})`;
+  rootEl.style.backdropFilter = `url(#${imageId})`;
 
-    const { width, height } = rootEl.getBoundingClientRect();
+  const { width, height } = rootEl.getBoundingClientRect();
 
-    rootEl.insertAdjacentHTML(
-      "afterend",
-      `
+  rootEl.insertAdjacentHTML(
+    "afterend",
+    `
     <svg color-interpolation-filters="sRGB" style="display:none" >
               <defs>
                   <filter id="${imageId}">
@@ -75,13 +85,13 @@ export const useGlassMaterial = async (rootEl, { isShadow, style, shadowScale = 
               </defs>
           </svg>
     `
-    );
+  );
 
+  setTimeout(() => {
+    rootEl.style.opacity = "0";
     setTimeout(() => {
-      rootEl.style.opacity = "0";
-      setTimeout(() => {
-        rootEl.style.removeProperty("opacity");
-        onReadyCallback && onReadyCallback()
-      }, 100);
-    });
-}
+      rootEl.style.removeProperty("opacity");
+      onReadyCallback && onReadyCallback();
+    }, 100);
+  });
+};

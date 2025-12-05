@@ -25,6 +25,22 @@ class YoutubeVideoControls extends HTMLElement {
   }
 
   connectedCallback() {
+    this.shadowRoot.addEventListener("click", (event) => {
+      const isSettings = event.target.closest("button[name=settings]");
+      const isFullscreen = event.target.closest("button[name=fullscreen]");
+      const isPlayButton = event.target.closest("button[name=play-button]");
+
+      if (isSettings) {
+        this.toggleSettings();
+      } else if (isFullscreen) {
+        this.toggleFullscreen();
+      } else if (isPlayButton) {
+        this.onTogglePlay && this.onTogglePlay();
+      }
+    });
+  }
+
+  initGlass() {
     this.glassIconButtonEls = this.shadowRoot.querySelectorAll(
       "[data-id=glass-icon-button]"
     );
@@ -64,20 +80,6 @@ class YoutubeVideoControls extends HTMLElement {
       onReadyCallback: () => {
         this.closeSettings();
       },
-    });
-
-    this.shadowRoot.addEventListener("click", (event) => {
-      const isSettings = event.target.closest("button[name=settings]");
-      const isFullscreen = event.target.closest("button[name=fullscreen]");
-      const isPlayButton = event.target.closest("button[name=play-button]");
-
-      if (isSettings) {
-        this.toggleSettings();
-      } else if (isFullscreen) {
-        this.toggleFullscreen();
-      } else if (isPlayButton) {
-        this.onTogglePlay && this.onTogglePlay()
-      }
     });
   }
 

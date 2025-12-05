@@ -55,6 +55,7 @@
     border-radius: 2em;
     background-color: var(--color);
     border: none;
+    color: black;
     padding: .8em 1em;
     font-weight: bold;
 }

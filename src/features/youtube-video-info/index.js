@@ -5,15 +5,15 @@ class YoutubeVideoInfo extends HTMLElement {
     super();
   }
 
-  connectedCallback() {
+  initGlass() {
     useGlassMaterial(this, {
       isShadow: true,
       style: {
         borderRadius: "2em",
       },
       scale: 200,
-      shadowScale: '12px',
-      blur: 1
+      shadowScale: "12px",
+      blur: 1,
     });
   }
 }
